@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_USER: test
+      POSTGRES_PASSWORD: test
+    ports:
+      - "5432:5432"
+    # Mais rápido nos testes (mantém em RAM) – pode remover se quiser
+    tmpfs:
+      - /var/lib/postgresql/data:rw

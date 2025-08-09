@@ -1,0 +1,23 @@
+{
+  "name": "my-backendd",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "type": "commonjs",
+  "jest": {
+    "testEnvironment": "node"
+  }
+}
