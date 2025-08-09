@@ -8,6 +8,14 @@ services:
       POSTGRES_PASSWORD: test
     ports:
       - "5432:5432"
-    # Mais rápido nos testes (mantém em RAM) – pode remover se quiser
+    # carrega o schema automaticamente ao subir
+    volumes:
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    # opcional: banco em RAM para testes locais
     tmpfs:
       - /var/lib/postgresql/data:rw
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test -d testdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
